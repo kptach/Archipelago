@@ -12,7 +12,7 @@ class FNaFWorld(World):
     """
     game = "Five Nights at Freddy's"
 
-    web = web_world.FNaFWebWorld
+    web = web_world.FNaFWebWorld()
 
     options_dataclass = fnaf_options.FNaFOptions
     options: fnaf_options.FNaFOptions
