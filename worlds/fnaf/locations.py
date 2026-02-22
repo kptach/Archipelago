@@ -79,4 +79,3 @@ def create_events(world: FNaFWorld) -> None:
         custom_night.add_event(
             "Custom Night Defeated", "Victory", location_type=FNaFLocation, item_type=items.FNaFItem
         )
-        
