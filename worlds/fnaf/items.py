@@ -45,9 +45,9 @@ def create_all_items(world: FNaFWorld) -> None:
         world.create_item("Night 5 access")
     ]
 
-    if world.options.goal == "option_night6":
+    if world.options.goal == "night6":
         itempool.append(world.create_item("Night 6 access"))
-    if world.options.goal == "option_custom_night":
+    if world.options.goal == "custom_night":
         itempool.append(world.create_item("Night 6 access"))
         itempool.append(world.create_item("Custom Night access"))
 

@@ -9,11 +9,11 @@ class Goal(Choice):
     """
     display_name = "Goal"
 
-    option_night5 = 0
-    option_night6 = 1
-    option_custom_night = 2
+    night5 = 0
+    night6 = 1
+    custom_night = 2
 
-    default = option_night6
+    default = night6
 
 class RequiredAiLevelInCustomNightToWin(Range):
     """

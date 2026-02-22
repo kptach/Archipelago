@@ -31,22 +31,22 @@ def set_all_entrance_rules(world: FNaFWorld) -> None:
     set_rule(main_menu_to_night4, lambda state: state.has("Night 4 access", world.player))
     set_rule(main_menu_to_night5, lambda state: state.has("Night 5 access", world.player))
 
-    if world.options.goal == "option_night6":
+    if world.options.goal == "night6":
         main_menu_to_night6 = world.get_entrance("main menu to Night 6")
         set_rule(main_menu_to_night6, lambda state: state.has("Night 6 access", world.player))
 
-    if world.options.goal == "option_custom_night":
+    if world.options.goal == "custom_night":
         main_menu_to_night6 = world.get_entrance("main menu to Night 6")
         set_rule(main_menu_to_night6, lambda state: state.has("Night 6 access", world.player))
         main_menu_to_custom_night = world.get_entrance("main menu to Custom Night")
         set_rule(main_menu_to_custom_night, lambda state: state.has("Custom Night access", world.player))
 
 def set_completion_condition(world: FNaFWorld) -> None:
-    if world.options.goal == "option_night5":
+    if world.options.goal == "night5":
         world.multiworld.completion_condition[world.player] = lambda state: state.has("Night 5 access", world.player)
 
-    if world.options.goal == "option_night6":
+    if world.options.goal == "night6":
         world.multiworld.completion_condition[world.player] = lambda state: state.has("Night 6 access", world.player)
-    if world.options.goal == "option_custom_night":
+    if world.options.goal == "custom_night":
         min_ai_required_to_win = world.options.min_required_ai_level
         world.multiworld.completion_condition[world.player] = lambda state: state.has("Custom Night access", world.player)
