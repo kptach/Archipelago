@@ -7,6 +7,10 @@ from BaseClasses import Entrance, Region
 if TYPE_CHECKING:
     from .world import FNaFWorld
 
+def create_and_connect_regions(world: FNaFWorld) -> None:
+    create_all_regions(world)
+    connect_regions(world)
+
 def create_all_regions(world: FNaFWorld):
     main_menu = world.get_main_menu("main menu")
     night1 = world.get_region("Night 1")
