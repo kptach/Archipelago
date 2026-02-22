@@ -1,5 +1,11 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from BaseClasses import Item, ItemClassification
-from worlds.fnaf import FNaFWorld
+
+if TYPE_CHECKING:
+    from .world import FNaFWorld
 
 ITEM_NAME_TO_ID = {
     "Night 1 access": 1,
