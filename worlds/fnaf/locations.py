@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from BaseClasses import ItemClassification, Location
-
+from .options import Goal
 from . import items
 
 if TYPE_CHECKING:
@@ -32,7 +32,7 @@ def create_all_locations(world: FNaFWorld) -> None:
 
 def create_regular_locations(world: FNaFWorld) -> None:
     main_menu = world.get_region("main menu")
-    office = world.get_region("office")
+    office = world.get_region("Office")
     night1 = world.get_region("Night 1")
     night2 = world.get_region("Night 2")
     night3 = world.get_region("Night 3")
@@ -54,13 +54,14 @@ def create_regular_locations(world: FNaFWorld) -> None:
 
 
 def create_events(world: FNaFWorld) -> None:
-    if world.options.goal == "night5":
+    goal = world.options.goal.value
+    if goal == Goal.option_night5:
         night5 = world.get_region("Night 5")
         night5.add_event(
             "Night 5 Defeated", "Victory", location_type=FNaFLocation, item_type=items.FNaFItem
         )
 
-    elif world.options.goal == "night6":
+    elif goal == Goal.option_night6:
         night5 = world.get_region("Night 5")
         night5_locations = get_location_names_with_ids(["Night 5 beaten"])
         night5.add_locations(night5_locations, FNaFLocation)
@@ -68,7 +69,8 @@ def create_events(world: FNaFWorld) -> None:
         night6.add_event(
             "Night 6 Defeated", "Victory", location_type=FNaFLocation, item_type=items.FNaFItem
         )
-    elif world.options.goal == "custom_night":
+
+    elif goal == Goal.option_custom_night:
         night5 = world.get_region("Night 5")
         night5_locations = get_location_names_with_ids(["Night 5 beaten"])
         night5.add_locations(night5_locations, FNaFLocation)

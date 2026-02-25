@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
-
+from .options import Goal
 if TYPE_CHECKING:
     from .world import FNaFWorld
 
@@ -51,16 +51,20 @@ def create_all_items(world: FNaFWorld) -> None:
         world.create_item("Night 5 access")
     ]
 
-    if world.options.goal == "night6":
+    goal = world.options.goal.value
+
+    if goal >= Goal.option_night6:
         itempool.append(world.create_item("Night 6 access"))
-    if world.options.goal == "custom_night":
-        itempool.append(world.create_item("Night 6 access"))
+
+    if goal == Goal.option_custom_night:
         itempool.append(world.create_item("Custom Night access"))
 
+    itempool.remove(world.create_item("Night 1 access"))
+    
     number_of_items = len(itempool)
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
     needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
     itempool += [world.create_filler() for _ in range(needed_number_of_filler_items)]
     world.multiworld.itempool += itempool
 
-    world.push_precollected(itempool[0])
+    world.push_precollected(world.create_item("Night 1 access"))

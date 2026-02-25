@@ -9,23 +9,21 @@ class Goal(Choice):
     """
     display_name = "Goal"
 
-    night5 = 0
-    night6 = 1
-    custom_night = 2
+    option_night5 = 0
+    option_night6 = 1
+    option_custom_night = 2
 
-    default = night6
+    default = option_night6
+
 
 class RequiredAiLevelInCustomNightToWin(Range):
     """
     This option only affects if the winning condition is set to custom night.
-    minimal: 0
-    maximal: 20
     """
     display_name = "Minimal required AI Level In Custom Night"
 
     range_start = 0
     range_end = 20
-
     default = 10
 
 
